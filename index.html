@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Holo</title>
+<meta name="claude:search" content="Página de uma tela só com um vídeo vertical de um holograma azul de Priscila Canaan, com o nome no topo: de óculos e blazer, a figura acena sobre um projetor de luz. O vídeo roda em repetição, com botões para ligar o som e pausar e, na parte de baixo, e-mail, telefone, WhatsApp e LinkedIn, além dos logos meVOU, OKKA.ai e holo card, este em nano pontos que acenam. Fundo escuro com brilho azul.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#010409">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#010409;color:#e6f6ff;font:600 16px/1.2 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+main{position:relative;height:100%;
+  background:radial-gradient(ellipse 75% 32% at 50% 92%,#06294b 0,#031529 45%,transparent 100%),radial-gradient(ellipse 45% 75% at 50% 25%,#03152a,transparent)}
+video{position:absolute;inset:0;margin:auto;width:min(100%,100vh*9/16);width:min(100%,100dvh*9/16);aspect-ratio:9/16;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+h1{position:absolute;z-index:1;inset:max(2.2vh,env(safe-area-inset-top)) 16px auto;margin:0;text-align:center;font-size:clamp(20px,min(5.2vh,8.5vw),52px);line-height:1.1;font-weight:600;text-shadow:0 0 18px #2f9dff99}
+.logo{position:absolute;z-index:1;top:max(20px,env(safe-area-inset-top));height:52px;display:flex;align-items:center;gap:10px}
+.logo img{display:block;height:36px;width:auto}
+.logo img.oval{height:52px}
+#mevou{left:28px}
+#okka{right:28px}
+#holocard{position:absolute;z-index:1;right:28px;top:50%;transform:translateY(-50%);width:min(300px,50vw - 28.2vh - 56px,44vh);aspect-ratio:530/480;border-radius:12px}
+#holocard canvas{display:block;width:100%;height:100%}
+#contato{position:absolute;left:28px;bottom:max(20px,env(safe-area-inset-bottom));max-width:calc(50% - 50vh*9/16 - 36px);display:grid;gap:10px;font-style:normal}
+#contato a{min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:3px;color:inherit;text-decoration:none;font-size:18px;overflow-wrap:anywhere}
+#contato span{font-size:15px;font-weight:400;color:#a9e6ff}
+#contato a:hover b{text-decoration:underline;text-underline-offset:4px}
+#contato b{font-weight:600}
+/* Telas em pé ou estreitas: o contato fica embaixo do vídeo, acima dos botões. */
+@media(max-aspect-ratio:13/10){
+video{inset:0 0 auto;width:min(100%,(100vh - 298px)*9/16);width:min(100%,(100dvh - 298px)*9/16);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(#000 90%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+#contato{left:0;right:0;margin:auto;width:min(100% - 24px,400px);max-width:none;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 58px);grid-template-columns:1fr 1fr;gap:4px 8px;text-align:center}
+#contato a{font-size:17px}
+.logo{top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 164px);height:44px}
+.logo img{height:26px}
+.logo img.oval{height:38px}
+#holocard{inset:auto 0 calc(max(20px,env(safe-area-inset-bottom)) + 222px);margin:auto;transform:none;width:min(64vw,240px);height:51px;aspect-ratio:auto}
+#mevou{left:auto;right:calc(50% + 20px)}
+#okka{right:auto;left:calc(50% + 20px)}
+}
+nav{position:absolute;inset:auto 0 max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;padding:0 16px}
+@media(min-aspect-ratio:13/10){nav{justify-content:flex-end;padding:0 28px}}
+button{min-height:48px;padding:0 22px;border:1px solid #6fd0ff;border-radius:24px;background:#021427e0;color:inherit;font:inherit;cursor:pointer}
+#som{background:#a9e6ff;color:#02162a}
+button:hover{border-color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Priscila Canaan</h1>
+<a class="logo" id="mevou" href="https://mevou.com.br" target="_blank" rel="noopener"><img src="mevou.svg" width="1070" height="260" alt="meVOU"></a>
+<a class="logo" id="okka" href="https://okka.ai" target="_blank" rel="noopener"><img class="oval" src="okka-oval.svg" width="574" height="1134" alt=""><img src="okka-nome-branco.svg" width="821" height="187" alt="OKKA.ai"></a>
+<video id="v" src="holo.mp4" poster="poster.jpg" muted loop playsinline preload="auto" aria-label="Holograma azul de Priscila Canaan, de óculos e blazer, que acena e cruza os braços"></video>
+<a id="holocard" href="https://cartao-holo.vercel.app" target="_blank" rel="noopener" aria-label="Holo Card: conheça o site e peça o seu cartão"><canvas></canvas></a>
+<address id="contato">
+<a href="mailto:sisprila@gmail.com"><span>E-mail</span><b>sisprila@gmail.com</b></a>
+<a href="tel:+5511997280152"><span>Telefone</span><b>(11) 99728-0152</b></a>
+<a href="https://wa.me/5591981440648" target="_blank" rel="noopener"><span>WhatsApp</span><b>(91) 98144-0648</b></a>
+<a href="https://www.linkedin.com/in/priscilacanaan" target="_blank" rel="noopener"><span>LinkedIn</span><b>/priscilacanaan</b></a>
+</address>
+<nav aria-label="Controles do vídeo">
+<button id="som" type="button">Ativar som</button>
+<button id="play" type="button">Reproduzir</button>
+</nav>
+</main>
+<script>
+{
+const v=document.getElementById('v'),som=document.getElementById('som'),play=document.getElementById('play');
+const start=()=>v.play().catch(()=>{});
+const show=()=>{som.textContent=v.muted?'Ativar som':'Desativar som';play.textContent=v.paused?'Reproduzir':'Pausar'};
+// Ao ligar o som, o vídeo volta ao começo para a fala ser ouvida inteira.
+som.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;start()}show()});
+play.addEventListener('click',()=>{v.paused?start():v.pause()});
+for(const e of ['play','pause','volumechange'])v.addEventListener(e,show);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+show();
+}
+</script>
+<script src="holo-card.js"></script>
+</body>
+</html>
